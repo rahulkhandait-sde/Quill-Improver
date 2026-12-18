@@ -1,0 +1,27 @@
+pipeline:
+  id: pipeline_rahulkhandait_sde_Quill_Improver_build_ee4d
+  name: pipeline_rahulkhandait_sde_Quill_Improver_build_ee4d
+  stages:
+    - name: Build and Validate
+      id: build_and_validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Install Dependencies and Validate
+          id: install_and_validate
+          run:
+            shell: bash
+            script: |-
+              export CI=true
+              python3 --version
+              pip install --upgrade pip
+              pip install -r requirements.txt
+              python3 -m compileall code_analysis.py knowledge_base.py main.py
+  tags:
+    onboarding: "true"
